@@ -1,0 +1,222 @@
+/*
+ * PlacementPulse AI global stylesheet (Tailwind CSS v4).
+ * Defines paired Light (default) and Dark semantic design tokens covering canvas/card depth
+ * and 5 high-contrast accent families: brand (Teal), strength (Emerald), probe (Amber),
+ * gap (Rose), and tech (Indigo), each exposed to Tailwind utilities via @theme inline.
+ */
+@import "tailwindcss";
+
+/* Explicit class-based dark mode — never silently follows OS prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Light Mode (Default) — richer cool slate canvas for crisp white card separation */
+  --canvas: #f1f5f9;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #e2e8f0;
+  --surface-inset: #f8fafc;
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --border-strong: #94a3b8;
+
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+
+  /* Semantic Accents — Light Mode (WCAG >= 4.5:1 ink on surface/surface-strong) */
+  --brand-solid: #0d9488;
+  --brand-surface: #f0fdfa;
+  --brand-surface-strong: #ccfbf1;
+  --brand-border: #5eead4;
+  --brand-ink: #115e59;
+
+  --strength-solid: #059669;
+  --strength-surface: #ecfdf5;
+  --strength-surface-strong: #d1fae5;
+  --strength-border: #6ee7b7;
+  --strength-ink: #065f46;
+
+  --probe-solid: #d97706;
+  --probe-surface: #fffbeb;
+  --probe-surface-strong: #fef3c7;
+  --probe-border: #fcd34d;
+  --probe-ink: #92400e;
+
+  --gap-solid: #e11d48;
+  --gap-surface: #fff1f2;
+  --gap-surface-strong: #ffe4e6;
+  --gap-border: #fda4af;
+  --gap-ink: #9f1239;
+
+  --tech-solid: #4f46e5;
+  --tech-surface: #eef2ff;
+  --tech-surface-strong: #e0e7ff;
+  --tech-border: #a5b4fc;
+  --tech-ink: #3730a3;
+
+  /* Chart palette variables consumed by Recharts RadarChart and ComposedChart */
+  --chart-grid: #cbd5e1;
+  --chart-tick: #334155;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #cbd5e1;
+  --chart-tooltip-text: #0f172a;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark Mode — refined deep-slate studio palette */
+  --canvas: #020617;
+  --surface: #0f172a;
+  --surface-elevated: #0b1120;
+  --surface-muted: #1e293b;
+  --surface-inset: #070d19;
+  --border: #1e293b;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  /* Semantic Accents — Dark Mode */
+  --brand-solid: #2dd4bf;
+  --brand-surface: rgba(20, 184, 166, 0.15);
+  --brand-surface-strong: rgba(20, 184, 166, 0.25);
+  --brand-border: rgba(45, 212, 191, 0.42);
+  --brand-ink: #99f6e4;
+
+  --strength-solid: #34d399;
+  --strength-surface: rgba(16, 185, 129, 0.14);
+  --strength-surface-strong: rgba(16, 185, 129, 0.24);
+  --strength-border: rgba(52, 211, 153, 0.4);
+  --strength-ink: #a7f3d0;
+
+  --probe-solid: #fbbf24;
+  --probe-surface: rgba(245, 158, 11, 0.14);
+  --probe-surface-strong: rgba(245, 158, 11, 0.24);
+  --probe-border: rgba(251, 191, 36, 0.42);
+  --probe-ink: #fde68a;
+
+  --gap-solid: #fb7185;
+  --gap-surface: rgba(244, 63, 94, 0.14);
+  --gap-surface-strong: rgba(244, 63, 94, 0.24);
+  --gap-border: rgba(251, 113, 133, 0.42);
+  --gap-ink: #fecdd3;
+
+  --tech-solid: #818cf8;
+  --tech-surface: rgba(99, 102, 241, 0.16);
+  --tech-surface-strong: rgba(99, 102, 241, 0.26);
+  --tech-border: rgba(129, 140, 248, 0.42);
+  --tech-ink: #c7d2fe;
+
+  --chart-grid: #334155;
+  --chart-tick: #cbd5e1;
+  --chart-tooltip-bg: #0f172a;
+  --chart-tooltip-border: #334155;
+  --chart-tooltip-text: #f1f5f9;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-inset: var(--surface-inset);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-brand-solid: var(--brand-solid);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-strong: var(--brand-surface-strong);
+  --color-brand-border: var(--brand-border);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-strength-solid: var(--strength-solid);
+  --color-strength-surface: var(--strength-surface);
+  --color-strength-strong: var(--strength-surface-strong);
+  --color-strength-border: var(--strength-border);
+  --color-strength-ink: var(--strength-ink);
+
+  --color-probe-solid: var(--probe-solid);
+  --color-probe-surface: var(--probe-surface);
+  --color-probe-strong: var(--probe-surface-strong);
+  --color-probe-border: var(--probe-border);
+  --color-probe-ink: var(--probe-ink);
+
+  --color-gap-solid: var(--gap-solid);
+  --color-gap-surface: var(--gap-surface);
+  --color-gap-strong: var(--gap-surface-strong);
+  --color-gap-border: var(--gap-border);
+  --color-gap-ink: var(--gap-ink);
+
+  --color-tech-solid: var(--tech-solid);
+  --color-tech-surface: var(--tech-surface);
+  --color-tech-strong: var(--tech-surface-strong);
+  --color-tech-border: var(--tech-border);
+  --color-tech-ink: var(--tech-ink);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 85% 45% at 50% -12%, rgba(13, 148, 136, 0.11), transparent),
+    radial-gradient(ellipse 65% 38% at 95% 4%, rgba(79, 70, 229, 0.08), transparent);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45, 212, 191, 0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(99, 102, 241, 0.1), transparent);
+}
+
+/* Smooth theme-aware scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Hide scrollbars cleanly for horizontal mobile snap strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

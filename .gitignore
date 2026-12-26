@@ -1,0 +1,34 @@
+# Environment variables & secrets (keep example templates tracked)
+.env
+.env.*
+backend/.env
+frontend/.env.local
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Node.js / Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+*.tsbuildinfo
+
+# Python
+.venv/
+backend/.venv/
+venv/
+__pycache__/
+*.pyc
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Local runtime cache (contains non-synthetic candidate resume analyses)
+backend/cache/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "sliding-window-p95",
+    "title": "Sliding Window p95 Latency",
+    "difficulty": "Medium",
+    "prompt": "Given a stream of API request latencies (in milliseconds) and a window size k, return an array containing the p95 latency (95th percentile, nearest-rank using ceil(0.95 * k) - 1 in sorted order) for every contiguous sliding window of size k. Optimize beyond sorting each window from scratch if you can.",
+    "constraints": [
+      "1 <= k <= latencies.length <= 10^5",
+      "0 <= latencies[i] <= 10^6",
+      "Nearest-rank index: r = ceil(0.95 * k) - 1 (0-indexed in sorted window)"
+    ],
+    "examples": [
+      {
+        "input": "latencies = [120, 95, 180, 140, 310, 110], k = 4",
+        "output": "[180, 310, 310]",
+        "explanation": "Window [120,95,180,140] sorted -> [95,120,140,180], r=ceil(3.8)-1=3 -> 180. Next windows yield 310 and 310."
+      },
+      {
+        "input": "latencies = [50, 60, 70], k = 3",
+        "output": "[70]",
+        "explanation": "Only one window; r = ceil(2.85) - 1 = 2 -> 70."
+      }
+    ],
+    "starterCode": {
+      "python": "import math\nfrom typing import List\n\ndef sliding_window_p95(latencies: List[int], k: int) -> List[int]:\n    \"\"\"Return the p95 latency for each contiguous window of size k.\"\"\"\n    # rank = math.ceil(0.95 * k) - 1  (0-indexed)\n    result: List[int] = []\n    # TODO: Maintain a sorted window structure (e.g. bisect / two heaps)\n    \n    return result\n",
+      "javascript": "/**\n * @param {number[]} latencies\n * @param {number} k\n * @returns {number[]}\n */\nfunction slidingWindowP95(latencies, k) {\n  // const rank = Math.ceil(0.95 * k) - 1; // 0-indexed\n  const result = [];\n  // TODO: Maintain a sorted window structure\n\n  return result;\n}\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] slidingWindowP95(int[] latencies, int k) {\n        int n = latencies.length;\n        int[] result = new int[n - k + 1];\n        // int rank = (int) Math.ceil(0.95 * k) - 1; // 0-indexed\n        // TODO: Maintain a sorted window (e.g. two TreeMaps / two heaps)\n\n        return result;\n    }\n}\n",
+      "cpp": "#include <cmath>\n#include <set>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> slidingWindowP95(vector<int>& latencies, int k) {\n        // int rank = (int)ceil(0.95 * k) - 1; // 0-indexed\n        vector<int> result;\n        // TODO: Maintain a sorted sliding window (e.g. multiset / two heaps)\n\n        return result;\n    }\n};\n"
+    }
+  },
+  {
+    "id": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "prompt": "Given an integer array nums and an integer target, return the indices of the two distinct numbers such that they add up to target. You may assume each input has exactly one valid solution and you may not use the same element twice.",
+    "constraints": [
+      "2 <= nums.length <= 10^4",
+      "-10^9 <= nums[i], target <= 10^9",
+      "Exactly one valid answer exists; target O(n) time complexity."
+    ],
+    "examples": [
+      {
+        "input": "nums = [2, 7, 11, 15], target = 9",
+        "output": "[0, 1]",
+        "explanation": "nums[0] + nums[1] = 2 + 7 = 9."
+      },
+      {
+        "input": "nums = [3, 2, 4], target = 6",
+        "output": "[1, 2]",
+        "explanation": "nums[1] + nums[2] = 2 + 4 = 6."
+      }
+    ],
+    "starterCode": {
+      "python": "from typing import List\n\ndef two_sum(nums: List[int], target: int) -> List[int]:\n    \"\"\"Return indices [i, j] such that nums[i] + nums[j] == target.\"\"\"\n    seen = {}\n    # TODO: Single-pass hash map lookup\n    \n    return []\n",
+      "javascript": "/**\n * @param {number[]} nums\n * @param {number} target\n * @returns {number[]}\n */\nfunction twoSum(nums, target) {\n  const seen = new Map();\n  // TODO: Single-pass hash map lookup\n\n  return [];\n}\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        // TODO: Single-pass hash map lookup\n\n        return new int[]{};\n    }\n}\n",
+      "cpp": "#include <unordered_map>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        unordered_map<int, int> seen;\n        // TODO: Single-pass hash map lookup\n\n        return {};\n    }\n};\n"
+    }
+  },
+  {
+    "id": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "prompt": "Given a string s containing only the characters '(', ')', '{', '}', '[' and ']', determine whether the input string is valid. A string is valid if open brackets are closed by the same type of bracket in the correct order and every close bracket has a matching open bracket.",
+    "constraints": [
+      "1 <= s.length <= 10^4",
+      "s consists only of parentheses characters '()[]{}'",
+      "Target O(n) time and O(n) space complexity."
+    ],
+    "examples": [
+      {
+        "input": "s = \"({[]})\"",
+        "output": "true",
+        "explanation": "Every opening bracket is matched in strict LIFO order."
+      },
+      {
+        "input": "s = \"(]\"",
+        "output": "false",
+        "explanation": "Mismatched closing bracket ']' for '('."
+      }
+    ],
+    "starterCode": {
+      "python": "def is_valid(s: str) -> bool:\n    \"\"\"Return True if s has properly balanced brackets.\"\"\"\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    # TODO: Push openers, verify closers match stack top\n    \n    return len(stack) == 0\n",
+      "javascript": "/**\n * @param {string} s\n * @returns {boolean}\n */\nfunction isValid(s) {\n  const stack = [];\n  const pairs = { ')': '(', ']': '[', '}': '{' };\n  // TODO: Push openers, verify closers match stack top\n\n  return stack.length === 0;\n}\n",
+      "java": "import java.util.*;\n\nclass Solution {\n    public boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        // TODO: Push openers, verify closers match stack top\n\n        return stack.isEmpty();\n    }\n}\n",
+      "cpp": "#include <stack>\n#include <string>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValid(string s) {\n        stack<char> st;\n        // TODO: Push openers, verify closers match stack top\n\n        return st.empty();\n    }\n};\n"
+    }
+  }
+]
